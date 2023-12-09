@@ -24,10 +24,10 @@ This will
 - install all the dependencies of the project as specified in `pyproject.toml` and `poetry.lock` into this virtual environment, and
 - install a pre-commit hook in the cloned repository.
 
-Whenever you work with the project, call "`poetry shell`" first. (Windows: Do this within the WSL shell.
+Whenever you work with the project, call `poetry shell` first. (Windows: Do this within the WSL shell.
 In this shell python points to the python virtual environment in `.venv`.)
 
-Whenever the dependencies change, call "`poetry install --sync`" first.
+Whenever the dependencies change, call `poetry install --sync` first.
 
 ### Tips for vscode
 
