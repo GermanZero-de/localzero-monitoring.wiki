@@ -1,0 +1,5 @@
+- Web framework: [Django](https://www.djangoproject.com/)
+- Dependency management: [Poetry](https://python-poetry.org/docs/)
+- Code formatting: [Black](https://github.com/psf/black) (for python) and [Djlint](https://djlint.com/) (for django templates)
+- Javascript dependency management: [Yarn](https://classic.yarnpkg.com/en/) 
+- Css framework: [Tabler](https://tabler.io/docs/getting-started) (which includes [Bootstrap](https://getbootstrap.com/docs/5.3/getting-started/introduction/))
