@@ -80,8 +80,36 @@ To start the testing app with production data from some backup run the script
 ```
 
 ### Locally
-Occasionally, someone with access may provide a copy of the current production database. (See "Server Administration", below.)
-This may be used as follows:
+
+#### Retrieve the current database from the server
+
+```sh
+rm db/db.sqlite3
+scp lzm:testing/db/db.sqlite3 db/
+rm -r cpmonitor/images/uploads
+scp -r lzm:testing/cpmonitor/images/uploads cpmonitor/images/
+```
+
+To find out on which migration version this database is based use:
+
+```sh
+ssh -tt lzm docker exec -it djangoapp-testing python manage.py showmigrations --settings=config.settings.container
+# or
+ssh -tt lzm docker exec -it djangoapp-production python manage.py showmigrations --settings=config.settings.container
+```
+
+Possibly migrate, test the data, and check that the size is reasonable. Then make it available to others with:
+
+```sh
+SNAPSHOT_NAME=prod_database_$(date -u +"%FT%H%M%SZ")
+python -Xutf8 manage.py dumpdata -e contenttypes -e auth.Permission -e admin.LogEntry -e sessions --indent 2 --settings=config.settings.local > e2e_tests/database/${SNAPSHOT_NAME}.json
+cp -r cpmonitor/images/uploads e2e_tests/database/${SNAPSHOT_NAME}_uploads
+echo "Some useful information, e.g. the migration state of the snapshot" > e2e_tests/database/${SNAPSHOT_NAME}.README
+du -hs e2e_tests/database/${SNAPSHOT_NAME}*
+```
+Commit the result.
+
+#### Use the database from production 
 
 ```sh
 # select the snapshot to use
@@ -94,7 +122,7 @@ rm -r cpmonitor/images/uploads
 # create the database
 python manage.py migrate --settings=config.settings.local
 
-# optionally migrate back to suitable version (see the .README file corresponding to the snapshot you're about to load):
+# optionally migrate back to a suitable version (see the .README file corresponding to the snapshot you're about to load):
 python manage.py migrate cpmonitor <some-earlier-migration> --settings=config.settings.local
 python manage.py loaddata --settings=config.settings.local e2e_tests/database/${SNAPSHOT_NAME}.json
 cp -r e2e_tests/database/${SNAPSHOT_NAME}_uploads cpmonitor/images/uploads
