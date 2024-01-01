@@ -26,6 +26,7 @@ pytest <path-to-test>
 Run the smoke test (and set the database up with example data beforehand)
 ```shell
 rm db/db.sqlite3
+rm cpmonitor/images/uploads-backup-migration-0029 -r
 poetry run python manage.py migrate --settings=config.settings.local
 poetry run python manage.py loaddata --settings=config.settings.local e2e_tests/database/test_database.json
 cp -r e2e_tests/database/test_database_uploads/. cpmonitor/images/uploads
