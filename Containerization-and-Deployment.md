@@ -32,7 +32,7 @@ Each environment consists of:
 - a server for the database web client (DBeaver),
 
 Outside the environments and exposed to the web, there's a third "reverse-proxy" composition containing:
-- acme.sh, which handles SSL certificate renewal ([see further down](#tls-certificate-and-renewal)),
+- acme.sh, which handles SSL certificate renewal ([see here](https://github.com/GermanZero-de/klimaschutzmonitor/wiki/Server-administration#tls-certificate-and-renewal)),
 - the top-level reverse proxy nginx, which forwards requests to the environments based on the HOST header, or to acme.sh.
 
 ### Building the Django app Docker image and running the container
