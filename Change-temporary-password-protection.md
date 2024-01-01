@@ -1,4 +1,4 @@
-The user and password for the development phase is stored in `config/nginx/htpasswd`. A new user or password may be set with
+The user and password for local development is stored in `config/nginx/htpasswd`. A new user or password may be set with
 
 ```shell
 htpasswd -c config/nginx/htpasswd <username>
