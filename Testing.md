@@ -33,12 +33,12 @@ poetry run python manage.py loaddata --settings=config.settings.local e2e_tests/
 cp -r e2e_tests/database/test_database_uploads/. cpmonitor/images/uploads
 docker network create testing_nginx_network
 docker network create production_nginx_network
-docker compose up -d --build
-docker compose -f docker/reverseproxy/docker-compose.yml up -d --build
+docker-compose up -d --build
+docker-compose -f docker/reverseproxy/docker-compose.yml up -d --build
 docker-compose -f docker-compose.yml up -d
 pytest e2e_tests/test_deployed.py
-docker compose -f docker/reverseproxy/docker-compose.yml down --volumes
-docker compose down --volumes
+docker-compose -f docker/reverseproxy/docker-compose.yml down --volumes
+docker-compose down --volumes
 ```
 
 ## Test conventions
