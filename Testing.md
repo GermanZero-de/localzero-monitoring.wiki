@@ -35,7 +35,6 @@ docker network create testing_nginx_network
 docker network create production_nginx_network
 docker-compose up -d --build
 docker-compose -f docker/reverseproxy/docker-compose.yml up -d --build
-docker-compose -f docker-compose.yml up -d
 pytest e2e_tests/test_deployed.py
 docker-compose -f docker/reverseproxy/docker-compose.yml down --volumes
 docker-compose down --volumes
