@@ -1,11 +1,13 @@
-When the database model in models.py is changed a new migration has to be created specifying how to change to the new
+# How to change the database model
+
+When the database model in `models.py` is changed a new migration has to be created specifying how to change to the new
 database format. This can be done by
 
 ```shell
 python manage.py makemigrations --settings=config.settings.local
 ```
 
-The migration might have to be improved, e.g. by using `migrations.RunPython`.
+The migration might have to be improved, e.g. by using `migrations.RunPython` to write conversions of the data by hand.
 
 Afterwards the test database has to be updated as well. Use the dumpdata command to generate a test database from the
 currently running database:
@@ -15,6 +17,21 @@ python -Xutf8 manage.py dumpdata -e contenttypes -e auth.Permission -e admin.Log
 ```
 
 Check the diff of `e2e_tests/database/test_database.json` for any unexpected parts and adjust as necessary.
+
+The same procedure should be applied to some other database dumps, but not to all.
+Check the following directories:
+
+- `e2e_tests/database`
+- `cpmonitor/fixtures`
+
+But do not update these, since they are to be used for a specific schema version:
+
+- `cpmonitor/fixtures/complete_0006.json`
+
+There are some dumps of the production database in `e2e_tests/database` which should not be updated, as well.
+Their README file contains information about the schema version for which they are valid.
+
+These
 
 ### Cheat-sheet
 
