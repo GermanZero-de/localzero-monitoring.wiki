@@ -1,4 +1,3 @@
-# How to change the database model
 
 When the database model in `models.py` is changed a new migration has to be created specifying how to change to the new
 database format. This can be done by
@@ -33,7 +32,7 @@ Their README file contains information about the schema version for which they a
 
 These
 
-### Cheat-sheet
+## Cheat-sheet
 
 ```shell
 git checkout right-before-model-change
