@@ -120,3 +120,26 @@ If some containers are missing, go the their respective directory (`~/<testing|p
 
 ## Known Issues and Solutions
 
+### Docker complains about missing iptables rules
+
+This error can occur after restarting Docker containers or compositions, and looks like this:
+```
+Error response from daemon: driver failed programming external connectivity on endpoint nginx-testing (70a3ed0163c3c86845b7ed8c89c8a38da7406647548566cfa68f30d75c63737f):  (iptables failed: iptables --wait -t filter -A DOCKER ! -i br-68c36a88c3e2 -o br-68c36a88c3e2 -p tcp -d 172.18.0.3 --dport 8080 -j ACCEPT: iptables: No chain/target/match by that name.
+```
+
+#### Solution
+Ask GermanZero IT admins to please restart the Docker daemon using `sudo systemctl restart docker`. If you don't have their contact info, ask the other devs.
+
+### Docker tries to pull one of our custom images (cpmonitor, klimaschutzmonitor-dbeaver)
+
+This can be caused by Docker tags disappearing after a system upgrade (a somewhat common Docker bug).
+
+#### Solution
+If tags like cpmonitor:production are missing, but a tag such as cpmonitor:production-2024-01-18-07-50-18 still exists, just recreate the missing tag using `docker tag cpmonitor:production-2024-01-18-07-50-18 cpmonitor:production`.
+If no other tags for the missing image remain, the image needs to be redeployed. Triggerring a deployment via GitHub Actions (see [Deploying a new Version](#deploying-a-new-version)) might work, but worst case, you'll need to execute some of the steps in [deploy.sh](https://github.com/GermanZero-de/klimaschutzmonitor/blob/main/deploy.sh) manually.
+
+### Docker tries to build one of our custom images (cpmonitor, klimaschutzmonitor-dbeaver)
+
+This is often caused by running `docker-compose up --detach` without the `--no-build` option.
+#### Solution
+Add the `--no-build` option to your command.
