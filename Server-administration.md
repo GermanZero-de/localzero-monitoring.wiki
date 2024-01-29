@@ -144,5 +144,6 @@ If no other tags for the missing image remain, the image needs to be redeployed.
 ### Docker tries to build one of our custom images (cpmonitor, klimaschutzmonitor-dbeaver)
 
 This is often caused by running `docker-compose up --detach` without the `--no-build` option.
+
 #### Solution
 Add the `--no-build` option to your command.
