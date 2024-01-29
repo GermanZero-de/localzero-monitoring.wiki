@@ -124,7 +124,10 @@ If some containers are missing, go the their respective directory (`~/<testing|p
 
 This error can occur after restarting Docker containers or compositions, and looks like this:
 ```
-Error response from daemon: driver failed programming external connectivity on endpoint nginx-testing (70a3ed0163c3c86845b7ed8c89c8a38da7406647548566cfa68f30d75c63737f):  (iptables failed: iptables --wait -t filter -A DOCKER ! -i br-68c36a88c3e2 -o br-68c36a88c3e2 -p tcp -d 172.18.0.3 --dport 8080 -j ACCEPT: iptables: No chain/target/match by that name.
+Error response from daemon: driver failed programming external connectivity on endpoint nginx-testing
+(70a3ed0163c3c86845b7ed8c89c8a38da7406647548566cfa68f30d75c63737f):
+(iptables failed: iptables --wait -t filter -A DOCKER ! -i br-68c36a88c3e2 -o br-68c36a88c3e2 -p tcp -d 172.18.0.3 --dport 8080 -j ACCEPT: 
+iptables: No chain/target/match by that name.
 ```
 
 #### Solution
