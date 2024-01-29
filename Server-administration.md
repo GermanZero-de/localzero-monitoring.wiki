@@ -98,3 +98,22 @@ docker exec acme-sh --update-account --accountemail '<the-new-address@somewhere.
 
 #### TLS Certificates and Running Locally
 When running locally, we instead use a [certificate created for localhost](ssl_certificates_localhost). Since ownership of localhost cannot be certified, this is a single self-signed certificate instead of a full chain signed by a CA like on the server, and an exception must be added to your browser to trust it.
+
+### Troubleshooting
+
+When the website isn't working as it should, first make sure all containers are running by SSHing into the server and executing `docker ps`, which should give output similar to this:
+```
+monitoring:~% docker ps
+CONTAINER ID   IMAGE                                   COMMAND                  CREATED          STATUS         PORTS                                                                                NAMES
+36f7e245232a   klimaschutzmonitor-dbeaver:testing      "./run-server.sh"        6 minutes ago    Up 3 minutes   0.0.0.0:32770->8978/tcp, :::32770->8978/tcp                                          dbeaver-testing
+595c571072ca   nginxinc/nginx-unprivileged:alpine      "/docker-entrypoint.…"   6 minutes ago    Up 3 minutes   0.0.0.0:32771->8080/tcp, :::32771->8080/tcp                                          nginx-testing
+3b62a190e679   cpmonitor:testing                       "gunicorn --log-leve…"   6 minutes ago    Up 3 minutes   8000/tcp                                                                             djangoapp-testing
+a1bfc5a6804a   nginxinc/nginx-unprivileged:alpine      "/docker-entrypoint.…"   12 minutes ago   Up 3 minutes   0.0.0.0:32768->8080/tcp, :::32768->8080/tcp                                          nginx-production
+24429bdab24b   klimaschutzmonitor-dbeaver:production   "./run-server.sh"        12 minutes ago   Up 3 minutes   0.0.0.0:32769->8978/tcp, :::32769->8978/tcp                                          dbeaver-production
+cfbeac603091   cpmonitor:production                    "gunicorn --log-leve…"   13 minutes ago   Up 3 minutes   8000/tcp                                                                             djangoapp-production
+c5e42e81888a   nginxinc/nginx-unprivileged:alpine      "/docker-entrypoint.…"   2 hours ago      Up 3 minutes   0.0.0.0:80->80/tcp, :::80->80/tcp, 0.0.0.0:443->443/tcp, :::443->443/tcp, 8080/tcp   reverse-proxy
+81d2ffdd8e6d   neilpang/acme.sh                        "/entry.sh daemon"       2 hours ago      Up 3 minutes                                                                                        acme-sh
+```
+Check that the same 8 containers are running.
+
+If some containers are missing, go the their respective directory (`~/<testing|production|reverse_proxy`) and `run docker-compose up --detach --no-build` to try and start them.
