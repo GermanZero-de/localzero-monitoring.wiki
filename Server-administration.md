@@ -15,7 +15,22 @@ This enables easy login:
 ssh lzm
 ```
 
+# Get usage statistics
+
+E.g. for the production server, you can generate the unique IP addresses per day
+with these commands:
+
+```sh
+cd `mktemp -d production-log.XXXXXXXX`
+docker logs nginx-production > production.log
+monitoring:~/test-mathias% cat production.log | egrep '^\d*.\d*.\d*.\d* ' | cut -d '"' -f 1,8 | sed -e 's/\[\(.*\):.*:.*:.*\]/\1/' | cut -d ' ' -f 4,5 | sort | uniq -c | cut -c 9-20 | sort | uniq -c | less
+```
+
+A lot more detailed statistics are possible with varying the last command.
+Remove the created directory, when you are done.
+
 # Deploying the reverse proxy initially
+
 Copy related files to the server:
 ```sh
 scp -C -r docker/reverseproxy/conf.d/ docker/reverseproxy/docker-compose.yml docker/reverseproxy/.env.server monitoring@monitoring.localzero.net:/tmp/reverseproxy
@@ -30,20 +45,27 @@ docker compose up -d
 ```
 
 # Deploying a new version
+
 Note that only project maintainers and admins are authorized to deploy.
 
 ## Testing
+
 To deploy a new version to the *testing* environment, [create a pull request from main to `deploy-to-testing`](https://github.com/GermanZero-de/klimaschutzmonitor/compare/deploy-to-testing...main).
 Merging the PR will trigger a [deployment workflow](https://github.com/GermanZero-de/klimaschutzmonitor/actions/workflows/deploy.yml) that deploys the new version, imports the latest production data to the testing environment and applies migrations.
 
 ## Production
+
 After deploying to testing, verify that the testing environment can be accessed in a browser, admin login and changing data works as expected, and new features work when deployed on the server.
+
+Pull the production log and save in backup.
+
 If everything looks good, deploy to *production*: [create a PR from deploy-to-testing to deploy-to-production](https://github.com/GermanZero-de/klimaschutzmonitor/compare/deploy-to-production...deploy-to-testing) and merge it.
 
 > [!IMPORTANT]
 > Check that everything works in production after every deployment!
 
 # Database Client
+
 In order to view, manipulate and export the database in any of the environments (local, testing, production), the database webclient
 [Cloudbeaver](https://github.com/dbeaver/cloudbeaver) is started automatically together with the application.
 
