@@ -8,15 +8,15 @@ So the configuration lives in `config/settings/`. Most importantly that means wh
 # enter the poetry shell
 poetry shell
 
+# install css and javascript libraries
+yarn install
+
 # prepare the database
 python manage.py migrate --settings=config.settings.local
 
 # install example data
 python manage.py loaddata --settings=config.settings.local e2e_tests/database/test_database.json
 cp -r e2e_tests/database/test_database_uploads/. cpmonitor/images/uploads
-
-# install css and javascript libraries
-yarn install
 
 # start the server
 python manage.py runserver --settings=config.settings.local
