@@ -66,7 +66,7 @@ If everything looks good, deploy to *production*: [create a PR from deploy-to-te
 
 ## The New Front-End on Testing
 
-Alternatively, it is possible to test the new front-end currently developed on the branch `feature/new-design` on the testing system. In order to trigger this, [create a pull request from `feature/new-design` to `newfe-to-testing`](https://github.com/GermanZero-de/klimaschutzmonitor/compare/newfe-to-testing...feature/new-design) and merge it.
+Alternatively, it is possible to test the new front-end currently developed on the branch `react-frontend` on the testing system. In order to trigger this, [create a pull request from `react-frontend` to `newfe-to-testing`](https://github.com/GermanZero-de/klimaschutzmonitor/compare/react-frontend...feature/new-design) and merge it.
 
 Afterwards, deploy from the `main` branch again as described above in section "Testing". This is important to prevent the accidental deployment of the new front-end to the production system.
 
