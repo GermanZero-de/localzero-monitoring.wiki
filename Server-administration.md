@@ -130,6 +130,7 @@ When running locally, we instead use a [certificate created for localhost](ssl_c
 # Troubleshooting
 
 When the website isn't working as it should, first make sure all containers are running by SSHing into the server and executing `docker ps`, which should give output similar to this:
+
 ```
 monitoring:~% docker ps
 CONTAINER ID   IMAGE                                   COMMAND                  CREATED          STATUS         PORTS                                                                                NAMES
@@ -147,6 +148,18 @@ Check that the same 8 containers are running.
 If some containers are missing, go the their respective directory (`~/<testing|production|reverse_proxy`) and run `docker-compose up --detach --no-build` to try and start them.
 
 ## Known Issues and Solutions
+
+### The required images are missing and the `docker-compose up` fails
+
+Probably the Docker Enginge was reset somehow. The deployments have to be repeated:
+
+- Check that the last successfull deployments are from the current HEAD of `deploy-to-testing` and `deploy-to-production`:
+  - In GitHub web interface go to Repo, then `Actions > Deploy`
+  - There should be two successfull Action Runs for each of the branches.
+  - Check in git History / Graph that the two branches are still on the respective commits.
+- On `Actions > Deploy` select `Run workflow` and select first `deploy-to-testing`.
+- Wait till finished and check if it is running.
+- Then do the same with `deploy-to-production`.
 
 ### Docker complains about missing iptables rules
 
