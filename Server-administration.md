@@ -41,6 +41,8 @@ cd ~/reverseproxy
 cp -r /tmp/reverseproxy .
 mv .env.server .env
 
+docker network create testing_nginx_network
+docker network create production_nginx_network
 docker compose up -d
 ```
 
