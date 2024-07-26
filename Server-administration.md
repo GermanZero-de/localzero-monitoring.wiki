@@ -144,7 +144,7 @@ c5e42e81888a   nginxinc/nginx-unprivileged:alpine      "/docker-entrypoint.…" 
 ```
 Check that the same 8 containers are running.
 
-If some containers are missing, go the their respective directory (`~/<testing|production|reverse_proxy`) and `run docker-compose up --detach --no-build` to try and start them.
+If some containers are missing, go the their respective directory (`~/<testing|production|reverse_proxy`) and run `docker-compose up --detach --no-build` to try and start them.
 
 ## Known Issues and Solutions
 
