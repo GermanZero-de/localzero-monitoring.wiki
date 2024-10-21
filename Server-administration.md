@@ -23,7 +23,7 @@ with these commands:
 ```sh
 cd `mktemp -d production-log.XXXXXXXX`
 docker logs nginx-production > production.log
-monitoring:~/test-mathias% cat production.log | egrep '^\d*.\d*.\d*.\d* ' | cut -d '"' -f 1,8 | sed -e 's/\[\(.*\):.*:.*:.*\]/\1/' | cut -d ' ' -f 4,5 | sort | uniq -c | cut -c 9-20 | sort | uniq -c | less
+egrep '^\d*.\d*.\d*.\d* ' production.log | cut -d '"' -f 1,8 | sed -e 's/\[\(.*\):.*:.*:.*\]/\1/' | cut -d ' ' -f 4,5 | sort | uniq -c | cut -c 9-20 | sort | uniq -c | less
 ```
 
 A lot more detailed statistics are possible with varying the last command.
