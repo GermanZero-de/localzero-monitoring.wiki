@@ -17,13 +17,17 @@ ssh lzm
 
 # Get usage statistics
 
-E.g. for the production server, you can generate the unique IP addresses per day
-with these commands:
+We save nginx logs to /data/<production|testing>/<production|testing>-logs and can analyze them for usage.
+Those are a lot of logs (multiple GB), so make sure to adjust the commands you run to only use the data you're interested in.
+
+E.g. for the production server, you can generate the unique IP addresses per day for October 2024 (note the `2024-10-*` part)
+with this command:
 
 ```sh
-cd `mktemp -d production-log.XXXXXXXX`
-docker logs nginx-production > production.log
-egrep '^\d*.\d*.\d*.\d* ' production.log | cut -d '"' -f 1,8 | sed -e 's/\[\(.*\):.*:.*:.*\]/\1/' | cut -d ' ' -f 4,5 | sort | uniq -c | cut -c 9-20 | sort | uniq -c | less
+egrep '^\d*.\d*.\d*.\d* ' /data/production/production-logs/2024-10-*/*.log \
+  | cut -d '"' -f 1,8 | sed -e 's/\[\(.*\):.*:.*:.*\]/\1/' \
+  | cut -d ' ' -f 4,5 | sort | uniq -c | cut -c 9-20 | sort | uniq -c \
+  > "usage-stats-$(date -I).txt"
 ```
 
 A lot more detailed statistics are possible with varying the last command.
