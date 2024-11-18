@@ -194,3 +194,18 @@ This is often caused by running `docker-compose up --detach` without the `--no-b
 
 #### Solution
 Add the `--no-build` option to your command.
+
+### Apps not running after VM upgrade by GermanZero IT staff
+
+When GermanZero IT staff upgrades the system our VM is running on, they often need to restart the VM. For some unknown reason, this makes the currently used Docker image tags disappear from our Docker installation. As a result, neither the testing nor the production app will be running after such an upgrade.
+
+The staff will inform us by text chat before such upgrades, asking for a time slot in which to perform them.
+
+#### Solution
+After GermanZero IT staff has performed their upgrade, the last deployments to testing and production need to be re-run. To do this, 
+1. navigate to [Actions > Deploy](https://github.com/GermanZero-de/localzero-monitoring/actions/workflows/deploy.yml) 
+2. find the latest successful run for the branches deploy-to-testing and click on it
+3. in the top right, click `Re-run all jobs` and confirm
+4. ensure the run completes successfully
+5. check if https://monitoring-test.localzero.net/ is reachable
+6. repeat steps 2-5 with deploy-to-production and https://monitoring.localzero.net/
