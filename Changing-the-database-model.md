@@ -1,4 +1,4 @@
-## Cheat-sheet
+## Cheat sheet
 
 ```shell
 git checkout right-before-model-change
