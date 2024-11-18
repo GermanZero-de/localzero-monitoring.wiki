@@ -30,8 +30,6 @@ But do not update these, since they are to be used for a specific schema version
 There are some dumps of the production database in `e2e_tests/database` which should not be updated, as well.
 Their README file contains information about the schema version for which they are valid.
 
-These
-
 ## Cheat-sheet
 
 ```shell
