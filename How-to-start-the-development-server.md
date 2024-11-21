@@ -18,7 +18,14 @@ python manage.py migrate --settings=config.settings.local
 python manage.py loaddata --settings=config.settings.local e2e_tests/database/test_database.json
 cp -r e2e_tests/database/test_database_uploads/. cpmonitor/images/uploads
 
-# start the server
+# start the backend server
+python manage.py runserver --settings=config.settings.local
+
+# start the frontend devserver
+cd frontend/
+npm i
+npm run dev
+
 python manage.py runserver --settings=config.settings.local
 ```
 
