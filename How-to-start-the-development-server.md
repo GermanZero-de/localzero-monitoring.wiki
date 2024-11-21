@@ -26,6 +26,9 @@ cd frontend/
 npm i
 npm run dev
 
+# start the frontend devserver for local 
+npm run dev-test
+
 python manage.py runserver --settings=config.settings.local
 ```
 
