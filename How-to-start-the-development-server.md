@@ -27,7 +27,7 @@ npm i
 npm run dev
 
 # start the frontend devserver for local 
-npm run dev-test
+npm run dev-local
 
 python manage.py runserver --settings=config.settings.local
 ```
