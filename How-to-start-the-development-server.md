@@ -21,17 +21,21 @@ cp -r e2e_tests/database/test_database_uploads/. cpmonitor/images/uploads
 # start the backend server
 python manage.py runserver --settings=config.settings.local
 
-# start the frontend devserver
+# start the frontend devserver (configured to load images from production)
 cd frontend/
 npm i
 npm run dev
 
-# start the frontend devserver for local 
+# start the frontend devserver (loading images from backend)
 npm run dev-local
 ```
 
 Whenever you have problems make sure that you have activated the virtual environment correctly. You may have to
 deactivate it with `deactivate` and activate it with `source .venv/bin/activate` (Windows `.venv/bin/activate.bat`).
+
+The two frontend configurations are used for different scenarios:
+- if you downloaded the production database to your machine and you obly want to work on the frontend, use `npm run dev`
+- otherwise, use `npm run dev-local` to work on both frontend and backend, and use the data in the test database instead of production data
 
 ## Login to the admin site
 The admin user for development is:
