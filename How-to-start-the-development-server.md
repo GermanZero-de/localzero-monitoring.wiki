@@ -28,8 +28,6 @@ npm run dev
 
 # start the frontend devserver for local 
 npm run dev-local
-
-python manage.py runserver --settings=config.settings.local
 ```
 
 Whenever you have problems make sure that you have activated the virtual environment correctly. You may have to
