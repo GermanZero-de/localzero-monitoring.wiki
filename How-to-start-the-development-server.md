@@ -21,9 +21,10 @@ cp -r e2e_tests/database/test_database_uploads/. cpmonitor/images/uploads
 # start the backend server
 python manage.py runserver --settings=config.settings.local
 
-# start the frontend devserver (configured to load images from production)
 cd frontend/
-npm i
+npm install
+
+# start the frontend devserver (configured to load images from production)
 npm run dev
 
 # start the frontend devserver (loading images from backend)
