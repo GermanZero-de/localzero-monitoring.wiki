@@ -27,7 +27,7 @@ npm install
 # start the frontend devserver (configured to load images from production)
 npm run dev
 
-# start the frontend devserver (loading images from backend)
+# alternatively, start the frontend devserver (loading images from backend)
 npm run dev-local
 ```
 
