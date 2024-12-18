@@ -204,7 +204,7 @@ The staff will inform us by text chat before such upgrades, asking for a time sl
 #### Solution
 After GermanZero IT staff has performed their upgrade, the last deployments to testing and production need to be re-run. To do this, 
 1. navigate to [Actions > Deploy](https://github.com/GermanZero-de/localzero-monitoring/actions/workflows/deploy.yml) 
-2. find the latest successful run for the branches deploy-to-testing and click on it
+2. find the latest successful run for the branch deploy-to-testing and click on it
 3. in the top right, click `Re-run all jobs` and confirm
 4. ensure the run completes successfully
 5. check if https://monitoring-test.localzero.net/ is reachable
