@@ -34,3 +34,7 @@ Whenever the dependencies change, call `poetry install --sync` first.
 
 After cloning the repository, open the new directory with vscode.
 Recommended extensions should be offered. If not, go to the "Extensions" side-bar and enter `@recommended`. Then select "Install Workspace Recommended Extensions".
+
+## Next steps
+
+See [How to start the development server](How-to-start-the-development-server).
