@@ -4,6 +4,7 @@
 - Install python venv. Linux: `sudo apt install python3-venv` (the version needs to match the python version).
 - Install Poetry with `curl -sSL https://install.python-poetry.org | python3 -` (See <https://python-poetry.org/docs/>.)
   - Windows: Add the shown path to the `PATH` variable. (Search for "env" in the Windows settings.)
+- Install Poetry Shell plugin: `poetry self add poetry-plugin-shell`
 - [Install Yarn version 3](https://yarnpkg.com/getting-started/install)
 - [Install node.js](https://nodejs.org/en/download)
 - Install [Docker Desktop](https://www.docker.com/) or [Docker Engine and Docker Compose without Docker Desktop](https://docs.docker.com/engine/install/), if you prefer and are on Linux/macOS.
