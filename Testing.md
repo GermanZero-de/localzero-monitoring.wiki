@@ -18,12 +18,12 @@ Run all tests (except the smoke test that requires a running server):
 pytest --ignore e2e_tests/test_deployed.py
 ```
 
-Run a single test (add `--headed` to view what's happening)
+Run a single test (add `--headed` to view what's happening):
 ```shell
 pytest <path-to-test>
 ```
 
-Run the smoke test (and set the database up with example data beforehand)
+Run the smoke test (and set the database up with example data beforehand):
 
 **Warning: currently not supported because the tests have not been migrated to the new frontend!**
 
