@@ -45,7 +45,7 @@ The Dockerfile for the django app is based on the following resources:
 
 It uses a multi-stage build to prevent shipping unnecessary files which would increase image size and attack surface.
 
-To build the image, run the following command in the repository root directory (containing the Dockerfile):
+To build the image, run the following command in the repository root directory:
 
 ```shell
 docker compose build
