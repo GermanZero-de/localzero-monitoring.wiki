@@ -24,6 +24,7 @@ pytest <path-to-test>
 ```
 
 Run the smoke test (and set the database up with example data beforehand)
+**Wwarning: currently not supported because the tests have not been migrated to the new frontend!**
 ```shell
 rm db/db.sqlite3
 rm cpmonitor/images/uploads-backup-migration-0029 -r
