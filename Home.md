@@ -8,7 +8,7 @@ Get started as a developer:
 Use these for specific development tasks:
 
 - [Testing](Testing)
-- [Deployment](Server-administration#deploying-a-new-version)
+- [Deployments](Server-administration#deploying-a-new-version)
 - [Changing the database model](Changing-the-database-model)
 - [Styling](Styling)
 
