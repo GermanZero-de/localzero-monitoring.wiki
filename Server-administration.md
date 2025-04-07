@@ -63,8 +63,6 @@ Merging the PR will trigger a [deployment workflow](https://github.com/GermanZer
 
 After deploying to testing, verify that the testing environment can be accessed in a browser, admin login and changing data works as expected, and new features work when deployed on the server.
 
-Pull the production log and save in backup.
-
 If everything looks good, deploy to *production*: [create a PR from deploy-to-testing to deploy-to-production](https://github.com/GermanZero-de/klimaschutzmonitor/compare/deploy-to-production...deploy-to-testing) and merge it.
 
 > [!IMPORTANT]
