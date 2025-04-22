@@ -198,3 +198,10 @@ After GermanZero IT staff has performed their upgrade, the last deployments to t
 4. ensure the run completes successfully
 5. check if https://monitoring.localzero.net/ is reachable
 6. repeat steps 2-5 with deploy-to-testing and https://monitoring-test.localzero.net/
+
+If errors occur, check the GitHub Actions log for possible causes and use SSH access and commands like the following to debug:
+```bash
+docker container ls
+docker network ls
+docker network create ...
+```
