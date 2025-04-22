@@ -203,5 +203,5 @@ If errors occur, check the GitHub Actions log for possible causes and use SSH ac
 ```bash
 docker container ls
 docker network ls
-docker network create ...
+docker network create <network name>
 ```
