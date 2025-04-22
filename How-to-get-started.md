@@ -26,8 +26,7 @@ This will
 - install a pre-commit hook in the cloned repository.
 
 > [!IMPORTANT]
-> Key information users need to know to achieve their goal.
-Whenever you work with the project, call `poetry shell` first. (Windows: Do this within the WSL shell.
+> Whenever you work with the project, call `poetry shell` first. (Windows: Do this within the WSL shell.
 In this shell python points to the python virtual environment in `.venv`.)
 
 Whenever the dependencies change, call `poetry install --sync` first.
