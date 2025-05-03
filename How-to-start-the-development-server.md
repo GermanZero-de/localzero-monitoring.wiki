@@ -5,8 +5,8 @@ We roughly follow some of the project layout / config layout ideas of the Two Sc
 So the configuration lives in `config/settings/`. Most importantly that means when testing locally you want to do this:
 
 ```shell
-# enter the poetry shell
-poetry shell
+# enter the poetry python environment
+poetry env activate
 
 # install css and javascript libraries
 yarn install
