@@ -10,8 +10,9 @@ pipx install poetry
 - [Install Yarn version 3](https://yarnpkg.com/getting-started/install)
 - [Install node.js](https://nodejs.org/en/download)
 - Install [Docker Desktop](https://www.docker.com/) or [Docker Engine and Docker Compose without Docker Desktop](https://docs.docker.com/engine/install/), if you prefer and are on Linux/macOS.
+- Install npm.
 
-## Install klimaschutzmonitor
+## Install dependencies
 ```shell
 git clone https://github.com/GermanZero-de/klimaschutzmonitor.git
 cd klimaschutzmonitor
