@@ -1,5 +1,5 @@
 ## Software requirements (Linx, WSL)
-- Install pyenv, Python, pip, pipx and poetry:
+- Install pyenv, Python, pip, pipx and poetry (v2+):
 ```bash
 sudo apt update
 sudo apt install python3 python-is-python3 python3-venv python3-pip pipx
