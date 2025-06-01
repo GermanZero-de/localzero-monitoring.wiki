@@ -1,10 +1,11 @@
 ## Software requirements (Linx, WSL)
-- Install pyenv, Python, pip, pipx and poetry (v2+):
+- Install pyenv, Python, pip, pipx, poetry (v2+), pre-commit:
 ```bash
 sudo apt update
 sudo apt install python3 python-is-python3 python3-venv python3-pip pipx
 pipx ensurepath
 pipx install poetry
+pip install pre-commit
 ```
 - If using ZSH, add [poetry-env plugin](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/poetry-env) to automatically activate the environment
 - [Install Yarn version 3](https://yarnpkg.com/getting-started/install)
