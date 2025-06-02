@@ -137,7 +137,7 @@ cfbeac603091   cpmonitor:production                    "gunicorn --log-leve…" 
 c5e42e81888a   nginxinc/nginx-unprivileged:alpine      "/docker-entrypoint.…"   2 hours ago      Up 3 minutes   0.0.0.0:80->80/tcp, :::80->80/tcp, 0.0.0.0:443->443/tcp, :::443->443/tcp, 8080/tcp   reverse-proxy
 81d2ffdd8e6d   neilpang/acme.sh                        "/entry.sh daemon"       2 hours ago      Up 3 minutes                                                                                        acme-sh
 ```
-Check that the same 8 containers are running.
+Check that 8 containers with the same names are running (IDs will differ).
 
 If some containers are missing, go the their respective directory (`~/<testing|production|reverse_proxy`) and run `docker-compose up --detach --no-build` to try and start them.
 
