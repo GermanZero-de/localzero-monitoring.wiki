@@ -15,8 +15,8 @@ pip install pre-commit
 
 ## Install dependencies
 ```shell
-git clone https://github.com/GermanZero-de/klimaschutzmonitor.git
-cd klimaschutzmonitor
+git clone git@github.com:GermanZero-de/localzero-monitoring.git
+cd localzero-monitoring
 poetry sync
 pre-commit install
 ```
