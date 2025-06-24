@@ -28,7 +28,7 @@ This will
 - install a pre-commit hook in the cloned repository that will run quality checks on commit.
 
 > [!IMPORTANT]
-> Whenever you work with the project, call `poetry env activate` first (zsh's poetry-env plugin will do this for you automatically)!
+> Whenever you work with the project, call `eval $(poetry env activate)` first (zsh's poetry-env plugin will do this for you automatically)!
 
 Whenever the dependencies change, call `poetry sync` first.
 
