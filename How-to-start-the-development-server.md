@@ -32,7 +32,7 @@ npm run dev-local
 ```
 
 Whenever you have problems make sure that you have activated the virtual environment correctly. You may have to
-deactivate it with `deactivate` and activate it with `source .venv/bin/activate` (Windows `.venv/bin/activate.bat`).
+deactivate it with `deactivate` and activate it with `eval $(poetry env activate`.
 
 The two frontend configurations are used for different scenarios:
 - if you downloaded the production database to your machine and you obly want to work on the frontend, use `npm run dev`
