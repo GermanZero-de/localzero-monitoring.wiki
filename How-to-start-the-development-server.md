@@ -6,7 +6,7 @@ So the configuration lives in `config/settings/`. Most importantly that means wh
 
 ```shell
 # enter the poetry python environment
-poetry env activate
+eval $(poetry env activate)
 
 # install css and javascript libraries
 yarn install
