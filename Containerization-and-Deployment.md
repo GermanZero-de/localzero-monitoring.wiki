@@ -61,6 +61,8 @@ A workaround is to add `--platform linux/amd64` to the failing Docker command to
 
 See also [#45](https://github.com/GermanZero-de/klimaschutzmonitor/issues/45).
 
+Another possible reason is that you are using a different python version than what is configured in pyproject.toml.
+
 ### Deployment including nginx
 
 To run both containers together, run the following command in the repository root directory (the app container will be built automatically if necessary):
