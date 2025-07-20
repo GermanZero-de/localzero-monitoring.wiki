@@ -30,8 +30,8 @@ egrep '^\d*.\d*.\d*.\d* ' /data/production/production-logs/2024-10-*/*.log \
   > "usage-stats-$(date -I).txt"
 ```
 
-A lot more detailed statistics are possible with varying the last command.
-Remove the created directory, when you are done.
+A lot more detailed statistics are possible with varying the command.
+Remove the created files when you are done.
 
 # Deploying the reverse proxy initially
 
