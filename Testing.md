@@ -46,7 +46,7 @@ docker-compose down --volumes
 ```
 
 ## Test conventions
-- New test files have to be named according to the convention: `*_test.py`.
+- New test files have to be named according to the convention: `test_*.py`.
 - Test names should follow the convention: `test_should_do_x_when_given_y`.
 
 ## Fixtures for tests
