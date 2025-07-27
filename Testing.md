@@ -27,7 +27,7 @@ pytest <path-to-test>
 
 Run the smoke test (and set the database up with example data beforehand):
 
-**Warning: currently not supported because the tests have not been migrated to the new frontend!**
+**Warning: currently not supported, see https://github.com/GermanZero-de/localzero-monitoring/issues/720**
 
 ```shell
 rm db/db.sqlite3
