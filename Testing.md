@@ -9,7 +9,7 @@ configuration and creating the database with migrations applied and `e2e_tests/d
 The first time playwright is used, let it download the tools it needs with:
 
 ```shell
-playwright install
+poetry run playwright install
 ```
 
 Playwright will print some instructions for installing further dependencies. Follow those instructions, but prefix them with `poetry run ...` to ensure dependencies are installed into poetry's virtual environment.
