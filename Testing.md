@@ -12,7 +12,7 @@ The first time playwright is used, let it download the tools it needs with:
 poetry run playwright install
 ```
 
-Playwright will print some instructions for installing further dependencies. Follow those instructions, but prefix them with `poetry run ...` to ensure dependencies are installed into poetry's virtual environment.
+Playwright might print some instructions for installing further dependencies. Follow those instructions, but prefix them with `poetry run ...` to ensure dependencies are installed into poetry's virtual environment.
 
 ## Run the tests
 Run all tests (except the smoke test that requires a running server):
