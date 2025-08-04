@@ -1,5 +1,5 @@
 ## Software requirements (Linx, WSL)
-- Install pyenv, Python 3.11, pip, pipx, poetry (v2+), pre-commit:
+- Install pyenv, Python 3.11, pip, pipx, poetry (v2+), pre-commit (or via brew instead of apt):
 ```bash
 sudo apt update
 sudo apt install python3 python-is-python3 python3-venv python3-pip pipx
