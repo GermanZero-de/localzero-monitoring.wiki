@@ -5,19 +5,22 @@ provide a test-database that is cleaned after each test. <br>
 In order to automatically test the docker setup, there is also a smoke test in `e2e_tests/test_deployed` that requires starting the application with the local
 configuration and creating the database with migrations applied and `e2e_tests/database/test_database.json` loaded.
 
+> [!IMPORTANT]
+> All commands should be run within the poetry virtual environment. See [How to get started](https://github.com/GermanZero-de/localzero-monitoring/wiki/How-to-get-started).
+
 ## Install playwright
 The first time playwright is used, let it download the tools it needs with:
 
 ```shell
-poetry run playwright install
+playwright install
 ```
 
-Playwright might print some instructions for installing further dependencies. Follow those instructions, but prefix them with `poetry run ...` to ensure dependencies are installed into poetry's virtual environment.
+Playwright might print some instructions for installing further dependencies. Follow those instructions.
 
-## Run the tests
-Run all tests (except the smoke test that requires a running server):
+## Run unit tests for backend
+Run backend unit tests:
 ```shell
-pytest --ignore e2e_tests/test_deployed.py
+pytest --ignore e2e_tests
 ```
 
 Run a single test (add `--headed` to view what's happening):
@@ -25,9 +28,7 @@ Run a single test (add `--headed` to view what's happening):
 pytest <path-to-test>
 ```
 
-Run the smoke test (and set the database up with example data beforehand):
-
-**Warning: currently not supported, see [issue 720](https://github.com/GermanZero-de/localzero-monitoring/issues/720)**
+## Run the end-to-end tests using the django admin frontend and the Next.js customer facing frontend:
 
 ```shell
 rm db/db.sqlite3
@@ -40,7 +41,7 @@ docker network create testing_nginx_network
 docker network create production_nginx_network
 docker-compose up -d --build
 docker-compose -f docker/reverseproxy/docker-compose.yml up -d --build
-pytest e2e_tests/test_deployed.py
+pytest -k e2e_tests
 docker-compose -f docker/reverseproxy/docker-compose.yml down --volumes
 docker-compose down --volumes
 ```
@@ -49,12 +50,12 @@ docker-compose down --volumes
 - New test files have to be named according to the convention: `test_*.py`.
 - Test names should follow the convention: `test_should_do_x_when_given_y`.
 
-## Fixtures for tests
+## Test Data
 
-From a local database filled with suitable data, generate a fixture named `example_fixture` with
+From a local database filled with suitable data, generate a database dump named `example_database_dump` with
 
 ```shell
-python -Xutf8 manage.py dumpdata -e contenttypes -e auth.Permission -e admin.LogEntry -e sessions --indent 2 --settings=config.settings.local > cpmonitor/fixtures/example_fixture.json
+python -Xutf8 manage.py dumpdata -e contenttypes -e auth.Permission -e admin.LogEntry -e sessions --indent 2 --settings=config.settings.local > cpmonitor/database/example_database_dump.json
 ```
 
 (The `-Xutf8` and `--indent 2` options ensure consistent and readable output on all platforms.)
@@ -64,18 +65,6 @@ by django or during usage by django and whose content may change depending on th
 included, everything works fine at first, since loaddata will silently accept data already there. However, as soon as
 the data to load clashes with existing content, it will fail. `-e admin.LogEntry` excludes references to content types
 which may otherwise be inconsistent.`-e sessions` excludes unneeded data which otherwise would clog the JSON file.
-
-This fixture may be loaded in a test with. (Similar in a pytest fixture.)
-
-```python
-@pytest.mark.django_db
-def test_something(django_db_blocker):
-    with django_db_blocker.unblock():
-        call_command("loaddata", "example_fixture")
-    # Test something here
-```
-
-This does not work when testing migrations, but there is a way: Use `read_fixture` in `cpmonitor/tests/migrations_test.py`.
 
 ## Manual tests with data from production
 
