@@ -40,7 +40,7 @@ pytest <path-to-test>
 
 And pytest has [a few more ways](https://docs.pytest.org/en/stable/how-to/usage.html#specifying-which-tests-to-run) to specify exactly what tests to run.
 
-## Run the end-to-end tests using the Django admin frontend and the Next.js customer facing frontend:
+## Run the end-to-end tests using the Django admin frontend and the Next.js customer facing frontend
 
 Prepare the database, images and Docker networks (must only be done once):
 
