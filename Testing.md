@@ -55,12 +55,11 @@ docker network create testing_nginx_network
 docker network create production_nginx_network
 ```
 
-Then, start the local staging environment and the reverse proxy compositions (see [Containerization-and-Deployment](Containerization-and-Deployment))
+Then, start the local staging environment and the reverse proxy compositions (see [Containerization-and-Deployment](Containerization-and-Deployment)) and run the tests:
+
 ```shell
-docker-compose up -d --build
-docker-compose -f docker/reverseproxy/docker-compose.yml up -d --build
+docker-compose up --build --detach
 pytest -k e2e_tests
-docker-compose -f docker/reverseproxy/docker-compose.yml down --volumes
 docker-compose down --volumes
 ```
 
