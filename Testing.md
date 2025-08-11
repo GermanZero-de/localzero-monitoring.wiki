@@ -1,9 +1,15 @@
-All tests are written in [pytest](https://docs.pytest.org/en/7.2.x/index.html).
-End-to-end tests are written with the [playwright plugin of pytest](https://playwright.dev/python/docs/intro). <br>
+# Tools used
+All tests are written with [pytest](https://docs.pytest.org/en/7.2.x/index.html).
+End-to-end tests are written with the [playwright plugin for pytest](https://playwright.dev/python/docs/intro). <br>
 The end-to-end tests use [pytest-django](https://pytest-django.readthedocs.io/en/latest/index.html) to set up a live server and
 provide a test-database that is cleaned after each test. <br>
-In order to automatically test the docker setup, there is also a smoke test in `e2e_tests/test_deployed` that requires starting the application with the local
-configuration and creating the database with migrations applied and `e2e_tests/database/test_database.json` loaded.
+
+# Concept
+
+We have the following kinds of tests:
+1. unit tests for our python code, located in [cpmonitor/tests](../tree/main/cpmonitor/tests)
+
+# Running the tests
 
 > [!IMPORTANT]
 > All commands should be run within the poetry virtual environment. See [How to get started](https://github.com/GermanZero-de/localzero-monitoring/wiki/How-to-get-started).
