@@ -59,7 +59,7 @@ Note that only project maintainers and admins are authorized to deploy.
 To deploy a new version to the *testing* environment, [create a pull request from main to `deploy-to-testing`](https://github.com/GermanZero-de/klimaschutzmonitor/compare/deploy-to-testing...main).
 Merging the PR will trigger a [deployment workflow](https://github.com/GermanZero-de/klimaschutzmonitor/actions/workflows/deploy.yml) that deploys the new version, imports the latest production data to the testing environment and applies migrations.
 
-When that's done, you can test the website using the testing stage (see [Containerization and Deployment](Containerization-and-Deployment)).
+When that's done, you can test the website using the testing stage (see [Testing](Testing)).
 
 ## Production
 
