@@ -1,13 +1,16 @@
-# Tools used
-All tests are written with [pytest](https://docs.pytest.org/en/7.2.x/index.html).
-End-to-end tests are written with the [playwright plugin for pytest](https://playwright.dev/python/docs/intro). <br>
-The end-to-end tests use [pytest-django](https://pytest-django.readthedocs.io/en/latest/index.html) to set up a live server and
-provide a test-database that is cleaned after each test. <br>
-
 # Concept
 
 We have the following kinds of tests:
 1. unit tests for our python code, located in [cpmonitor/tests](../tree/main/cpmonitor/tests)
+2. tests for our database migrations: [e2e_tests/database](tree/main/e2e_tests/database)
+3. end to end tests for our django admin frontend: [e2e_tests/test_admin.py](../blob/main/e2e_tests/test_admin.py)
+4. end to end tests for our end user facing frontend: [e2e_tests/customer_frontend](tree/main/e2e_tests/customer_frontend)
+
+# Tools used
+All tests are written with [pytest](https://docs.pytest.org/en/7.2.x/index.html).
+End-to-end tests are written with the [playwright plugin for pytest](https://playwright.dev/python/docs/intro). <br>
+The end-to-end admin tests use [pytest-django](https://pytest-django.readthedocs.io/en/latest/index.html) to set up a live server and
+provide a test-database that is cleaned after each test.
 
 # Running the tests
 
@@ -21,7 +24,7 @@ The first time playwright is used, let it download the tools it needs with:
 playwright install
 ```
 
-Playwright might print some instructions for installing further dependencies. Follow those instructions.
+Playwright might print some instructions for installing further dependencies. If it does, follow those instructions.
 
 ## Run unit tests for backend
 Run backend unit tests:
@@ -33,6 +36,8 @@ Run a single test (add `--headed` to view what's happening):
 ```shell
 pytest <path-to-test>
 ```
+
+And pytest has [a few more ways](https://docs.pytest.org/en/stable/how-to/usage.html#specifying-which-tests-to-run) to specify exactly what tests to run.
 
 ## Run the end-to-end tests using the django admin frontend and the Next.js customer facing frontend:
 
