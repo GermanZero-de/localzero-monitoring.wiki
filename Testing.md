@@ -3,7 +3,7 @@
 We have the following kinds of tests:
 1. unit tests for our python code, located in [cpmonitor/tests](../tree/main/cpmonitor/tests)
 2. tests for our database migrations: [e2e_tests/database](tree/main/e2e_tests/database)
-3. end to end tests for our django admin frontend: [e2e_tests/test_admin.py](../blob/main/e2e_tests/test_admin.py)
+3. end to end tests for our Django admin frontend: [e2e_tests/test_admin.py](../blob/main/e2e_tests/test_admin.py)
 4. end to end tests for our end user facing frontend: [e2e_tests/customer_frontend](tree/main/e2e_tests/customer_frontend)
 
 # Tools used
@@ -11,6 +11,7 @@ All tests are written with [pytest](https://docs.pytest.org/en/7.2.x/index.html)
 End-to-end tests are written with the [playwright plugin for pytest](https://playwright.dev/python/docs/intro). <br>
 The end-to-end admin tests use [pytest-django](https://pytest-django.readthedocs.io/en/latest/index.html) to set up a live server and
 provide a test-database that is cleaned after each test.
+We use Docker do provide a end to end testing environment similar to the production server.
 
 # Running the tests
 
@@ -39,7 +40,9 @@ pytest <path-to-test>
 
 And pytest has [a few more ways](https://docs.pytest.org/en/stable/how-to/usage.html#specifying-which-tests-to-run) to specify exactly what tests to run.
 
-## Run the end-to-end tests using the django admin frontend and the Next.js customer facing frontend:
+## Run the end-to-end tests using the Django admin frontend and the Next.js customer facing frontend:
+
+Prepare the database, images and Docker networks (must only be done once):
 
 ```shell
 rm db/db.sqlite3
@@ -50,6 +53,10 @@ poetry run python manage.py loaddata --settings=config.settings.local e2e_tests/
 cp -r e2e_tests/database/test_database_uploads/. cpmonitor/images/uploads
 docker network create testing_nginx_network
 docker network create production_nginx_network
+```
+
+Then, start the local staging environment and the reverse proxy compositions (see [Containerization-and-Deployment](Containerization-and-Deployment))
+```shell
 docker-compose up -d --build
 docker-compose -f docker/reverseproxy/docker-compose.yml up -d --build
 pytest -k e2e_tests
