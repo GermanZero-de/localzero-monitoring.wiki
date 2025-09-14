@@ -2,7 +2,7 @@ LocalZero Monitoring is a project that aims to create more transparency for clim
 
 Get started as a developer:
 
-- [How to get Started](How-to-get-started)
+- [How to get started](How-to-get-started)
 - [How to start the development server](How-to-start-the-development-server)
 
 Use these for specific development tasks:
