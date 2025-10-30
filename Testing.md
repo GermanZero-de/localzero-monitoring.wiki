@@ -72,7 +72,7 @@ docker-compose down --volumes
 From a local database filled with suitable data, generate a database dump named `example_database_dump` with
 
 ```shell
-python -Xutf8 manage.py dumpdata -e contenttypes -e auth.Permission -e admin.LogEntry -e sessions --indent 2 --settings=config.settings.local > cpmonitor/database/example_database_dump.json
+python -Xutf8 manage.py dumpdata -e contenttypes -e auth.Permission -e admin.LogEntry -e sessions --indent 2 --settings=config.settings.local > e2e_tests/database/your_database.json
 ```
 
 (The `-Xutf8` and `--indent 2` options ensure consistent and readable output on all platforms.)
