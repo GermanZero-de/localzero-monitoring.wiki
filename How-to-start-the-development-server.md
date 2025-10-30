@@ -1,4 +1,4 @@
-## Start the development server 
+## Start the development backend server
 
 We roughly follow some of the project layout / config layout ideas of the Two Scoops of Django book (<https://www.feldroy.com/books/two-scoops-of-django-3-x>).
 
@@ -49,3 +49,23 @@ or create a new admin user with:
 python manage.py createsuperuser --settings=config.settings.local
 ```
 (Windows: prepend `winpty`)
+
+## Start the end user frontend in development mode
+
+First, run the development server:
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+
+### Learn More
+
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!!
