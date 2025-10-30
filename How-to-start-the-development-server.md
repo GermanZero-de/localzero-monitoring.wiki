@@ -56,6 +56,8 @@ First, run the development server:
 
 ```bash
 npm run dev
+# or, to fetch images from the local backend dev server instead of production:
+npm run dev-local
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
