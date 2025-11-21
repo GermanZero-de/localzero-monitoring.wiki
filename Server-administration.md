@@ -17,21 +17,8 @@ ssh lzm
 
 # Get usage statistics
 
-We save nginx logs to /data/<production|testing>/<production|testing>-logs and can analyze them for usage.
+We save nginx logs to /data/<production|testing>/<production|testing>-logs and can analyze them for usage. Real user IP addresses are not backed up that way, since that would not be GDPR compliant.
 Those are a lot of logs (multiple GB), so make sure to adjust the commands you run to only use the data you're interested in.
-
-E.g. for the production server, you can generate the unique IP addresses per day for October 2024 (note the `2024-10-*` part)
-with this command:
-
-```sh
-egrep '^\d*.\d*.\d*.\d* ' /data/production/production-logs/2024-10-*/*.log \
-  | cut -d '"' -f 1,8 | sed -e 's/\[\(.*\):.*:.*:.*\]/\1/' \
-  | cut -d ' ' -f 4,5 | sort | uniq -c | cut -c 9-20 | sort | uniq -c \
-  > "usage-stats-$(date -I).txt"
-```
-
-A lot more detailed statistics are possible with varying the command.
-Remove the created files when you are done.
 
 # Deploying the reverse proxy initially
 
