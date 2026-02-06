@@ -1,4 +1,4 @@
-## Software requirements (Linx, WSL)
+## Software requirements (Linux, WSL)
 - Install pyenv, Python 3.11, pip, pipx, poetry (v2+), pre-commit (or via brew instead of apt):
 ```bash
 sudo apt update
@@ -8,6 +8,7 @@ pipx install poetry
 pip install pre-commit
 ```
 - If using ZSH, add [poetry-env plugin](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/poetry-env) to automatically activate the environment
+- Or use [direnv](https://direnv.net/) to automatically load the .envrc
 - [Install Yarn version 3](https://yarnpkg.com/getting-started/install)
 - [Install node.js](https://nodejs.org/en/download)
 - Install [Docker Desktop](https://www.docker.com/) or [Docker Engine and Docker Compose without Docker Desktop](https://docs.docker.com/engine/install/), if you prefer and are on Linux/macOS.
