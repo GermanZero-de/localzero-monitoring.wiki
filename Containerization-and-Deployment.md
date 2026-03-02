@@ -80,4 +80,6 @@ To stop the containers from running in the background, run:
 docker compose down --volumes
 ```
 
-The `--volumes` flag is important to make sure that at the next start, the latest static resources from the app container are served instead of potentially outdated files from the previous run cached by Docker.
+> [!IMPORTANT]
+> The `--volumes` flag is important to make sure that at the next start, the latest static resources from the app container are served instead of potentially outdated files from the previous run cached by Docker.
+> Also remember to rebuild the djangoapp container whenever you made changes to the nginx configuration, since that is built into the djangoapp container and mounted into the nginx "factory image".
